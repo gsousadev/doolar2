@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: doolar
+          POSTGRES_HOST_AUTH_METHOD: trust # banco descartável do CI, sem senha
+          POSTGRES_DB: doolar_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U doolar" --health-interval 3s --health-retries 20
+    env:
+      TEST_DATABASE_URL: postgres://doolar@localhost:5432/doolar_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: app/go.mod
+          cache-dependency-path: app/go.sum
+      - run: go vet ./...
+      - run: go test ./...
+      - run: go build ./...
