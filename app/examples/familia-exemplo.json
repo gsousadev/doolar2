@@ -1,0 +1,60 @@
+{
+  "family": "Família Exemplo",
+  "members": [
+    {"key": "ana", "name": "Ana"},
+    {"key": "beto", "name": "Beto"},
+    {"key": "caio", "name": "Caio"},
+    {"key": "lia", "name": "Lia"}
+  ],
+  "groups": [
+    {"key": "todos", "members": ["ana", "beto", "caio", "lia"]},
+    {"key": "criancas", "members": ["caio", "lia"]}
+  ],
+  "blocks": [
+    {"key": "manha", "name": "Manhã", "start": "06:00", "end": "12:00"},
+    {"key": "tarde", "name": "Tarde", "start": "12:00", "end": "18:00"},
+    {"key": "noite", "name": "Noite", "start": "18:00", "end": "24:00"}
+  ],
+  "dimensions": [
+    {"key": "escola", "name": "Escola", "default": "ferias",
+     "options": [{"key": "ferias", "name": "Férias"}, {"key": "aulas", "name": "Com aulas"}],
+     "changes": [{"from": "2027-02-08", "option": "aulas"}]},
+    {"key": "ritmo", "name": "Ritmo da casa", "default": "completo",
+     "options": [{"key": "completo", "name": "Completo"}, {"key": "leve", "name": "Leve"}]}
+  ],
+  "variations": [
+    {"key": "base", "priority": 0, "when": {}, "plans": [
+      {"block": "manha", "activities": [
+        {"participants": ["todos"], "start": "08:00", "end": "08:30", "title": "Café em família", "illustration": "cafe", "highlighted": true},
+        {"participants": ["criancas"], "start": "09:00", "end": "11:00", "title": "Brincar", "illustration": "brincar"}
+      ]},
+      {"block": "tarde", "activities": [
+        {"participants": ["todos"], "start": "12:30", "end": "13:10", "title": "Almoço", "illustration": "comer"}
+      ]},
+      {"block": "noite", "activities": [
+        {"participants": ["todos"], "start": "18:30", "end": "19:10", "title": "Jantar", "illustration": "jantar", "highlighted": true},
+        {"participants": ["criancas"], "start": "20:00", "end": "24:00", "title": "Dormir", "illustration": "dormir"}
+      ]}
+    ]},
+    {"key": "aulas", "priority": 10, "when": {"weekdays": [1, 2, 3, 4, 5], "modes": {"escola": "aulas"}}, "plans": [
+      {"block": "manha", "activities": [
+        {"participants": ["todos"], "start": "06:30", "end": "07:00", "title": "Café em família", "illustration": "cafe", "highlighted": true},
+        {"participants": ["criancas"], "start": "07:30", "end": "12:00", "title": "Escola", "illustration": "escola", "highlighted": true}
+      ]}
+    ]},
+    {"key": "leve", "priority": 20, "when": {"weekdays": [0, 6], "modes": {"ritmo": "leve"}}, "plans": [
+      {"block": "manha", "cards": [{"member": "ana", "title": "Manhã livre", "detail": "sem hora marcada", "illustration": "descanso"}]}
+    ]},
+    {"key": "passeio", "priority": 90, "when": {"monthly": {"weekday": 6, "ordinal": 2, "days_before": [0]}}, "plans": [
+      {"block": "tarde",
+       "activities": [{"participants": ["todos"], "start": "14:00", "end": "18:00", "title": "Passeio do mês", "illustration": "passeio", "highlighted": true}],
+       "ideas": [{"member": "caio", "title": "Ir ao parque", "illustration": "parque"}]}
+    ]}
+  ],
+  "occasions": [
+    {"key": "passeio", "title": "Passeio do mês", "detail": "À tarde", "illustration": "passeio", "priority": 10,
+     "when": {"monthly": {"weekday": 6, "ordinal": 2, "days_before": [0]}}},
+    {"key": "preparar_passeio", "title": "Preparar o passeio", "illustration": "mochila", "priority": 5,
+     "when": {"from": "2027-01-01", "monthly": {"weekday": 6, "ordinal": 2, "days_before": [1]}}}
+  ]
+}

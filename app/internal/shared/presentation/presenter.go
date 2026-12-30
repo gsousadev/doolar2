@@ -5,11 +5,6 @@ import (
 	"net/http"
 )
 
-type Presenter interface {
-	RespondError(w http.ResponseWriter, statusCode int, message string)
-	RespondSuccess(w http.ResponseWriter, statusCode int, message string, data interface{})
-}
-
 // Helper functions
 func RespondError(w http.ResponseWriter, statusCode int, message string) {
 	w.Header().Set("Content-Type", "application/json")
